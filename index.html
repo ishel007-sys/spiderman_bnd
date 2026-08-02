@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta name="theme-color" content="#050914">
+
+  <title>Spider-Man: Brand New Day</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="locked">
+
+  <!-- =========================
+       LOADING SCREEN
+  ========================== -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader-box">
+
+      <img
+        src="assets/spider.png"
+        alt="Spider Mission emblem"
+        class="loader-logo"
+        onerror="this.style.display='none'; document.getElementById('fallbackLoaderLogo').style.display='block';"
+      >
+
+      <div
+        class="fallback-logo"
+        id="fallbackLoaderLogo"
+        style="display: none;"
+      >
+        🕷️
+      </div>
+
+      <h2 class="glitch">
+        Connecting to Mission Control
+      </h2>
+
+      <div class="loading-bar">
+        <div
+          class="loading-progress"
+          id="loadingProgress"
+        ></div>
+      </div>
+
+      <p
+        class="loading-text"
+        id="loadingText"
+      >
+        Initializing web network...
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- =========================
+       BACKGROUND DECORATIONS
+  ========================== -->
+  <div class="noise"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="web web-a"></div>
+  <div class="web web-b"></div>
+
+
+  <!-- =========================
+       AUDIO
+  ========================== -->
+  <audio id="backgroundMusic" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio
+    id="clickSound"
+    src="./assets/click.mp3"
+    preload="auto"
+></audio>
+
+  <audio id="successSound">
+    <source
+      src="assets/success.mp3"
+      type="audio/mpeg"
+    >
+  </audio>
+
+
+  <!-- =========================
+       TOP CONTROLS
+  ========================== -->
+  <div class="top-controls">
+
+    <button
+      class="icon-btn"
+      id="musicBtn"
+      type="button"
+    >
+      🎵 Music
+    </button>
+
+    <button
+      class="icon-btn"
+      id="soundBtn"
+      type="button"
+    >
+      🔊 Sounds
+    </button>
+
+  </div>
+
+
+  <main class="app-shell">
+
+    <!-- =========================
+         SCREEN 1: INTRO
+    ========================== -->
+    <section
+      class="screen active"
+      id="introScreen"
+    >
+      <div class="panel">
+
+        <p class="eyebrow">
+          INCOMING TRANSMISSION
+        </p>
+
+        <div
+          class="logo-orb"
+          id="secretLogo"
+        >
+          <img
+            src="assets/logo.png"
+            alt="Spider Mission logo"
+            onerror="this.style.display='none'; this.parentElement.textContent='🕷️';"
+          >
+        </div>
+
+        <h1 class="glitch">
+          Spider Mission Portal
+        </h1>
+
+        <div class="typing-wrap">
+          <span
+            id="introTyping"
+            class="typing-cursor"
+          ></span>
+        </div>
+
+        <button
+          class="primary-btn"
+          id="openTransmissionBtn"
+          type="button"
+        >
+          Open Transmission
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         SCREEN 2: TRAILER
+    ========================== -->
+    <section
+      class="screen"
+      id="trailerScreen"
+    >
+      <div class="panel wide-panel">
+
+  <div id="trailerAccessPanel">
+
+    <p class="eyebrow">
+      CLASSIFIED FOOTAGE
+    </p>
+
+    <h2>
+      Accessing Mission Database
+    </h2>
+
+    <p class="subtitle">
+      Decrypting classified movie footage...
+    </p>
+
+    <div class="decrypt-box">
+
+      <div class="decrypt-line">
+        Connecting to secure server...
+      </div>
+
+      <div class="decrypt-line">
+        Verifying agent clearance...
+      </div>
+
+      <div class="decrypt-line">
+        Locating trailer file...
+      </div>
+
+      <div class="decrypt-bar">
+        <div
+          class="decrypt-progress"
+          id="decryptProgress"
+        ></div>
+      </div>
+
+      <strong id="decryptPercent">
+        0%
+      </strong>
+
+    </div>
+
+    <button
+      class="primary-btn"
+      id="playTrailerBtn"
+      type="button"
+      disabled
+    >
+      Decrypting...
+    </button>
+
+  </div>
+
+
+  <div
+    id="trailerPlayerPanel"
+    class="hidden"
+  >
+
+    <p class="eyebrow">
+      ACCESS GRANTED
+    </p>
+
+    <h2>
+      Mission Briefing
+    </h2>
+
+    <p class="subtitle">
+      Watch the classified footage before continuing.
+    </p>
+
+    <div class="video-wrapper">
+
+      <iframe
+        id="movieTrailer"
+        src="https://www.youtube.com/embed/8TZMtslA3UY"
+        title="Movie Trailer"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+
+    </div>
+
+    <button
+      class="primary-btn"
+      id="continueMissionBtn"
+      type="button"
+    >
+      Continue Mission
+    </button>
+
+  </div>
+
+</div>
+    </section>
+
+
+    <!-- =========================
+         SCREEN 2: MISSION BRIEF
+    ========================== -->
+    <section
+      class="screen"
+      id="briefScreen"
+    >
+      <div class="panel">
+
+        <p class="eyebrow">
+          MISSION BRIEF
+        </p>
+
+        <h2>
+          Watch
+          <em>Spider-Man: Brand New Day</em>
+        </h2>
+
+        <div class="mission-grid">
+
+          <div class="info-card">
+            <span>MISSION COMMANDER</span>
+            <strong>Ishel</strong>
+          </div>
+
+          <div class="info-card">
+            <span>REWARD</span>
+            <strong>Memories</strong>
+          </div>
+
+          <div class="info-card">
+            <span>DIFFICULTY</span>
+            <strong>★★★★★</strong>
+          </div>
+
+        </div>
+
+        <p class="subtitle">
+          Your task is simple: choose an available date,
+          select a cinema, prepare your snacks, and report
+          for movie duty.
+        </p>
+
+        <p>
+          <strong>Do you accept the mission?</strong>
+        </p>
+
+        <div
+          class="decision-zone"
+          id="decisionZone"
+        >
+
+          <button
+            class="primary-btn"
+            id="acceptBtn"
+            type="button"
+          >
+            Accept Mission
+          </button>
+
+          <button
+            class="secondary-btn decline-btn"
+            id="declineBtn"
+            type="button"
+          >
+            Decline
+          </button>
+
+        </div>
+
+        <button
+          class="real-decline"
+          id="realDeclineBtn"
+          type="button"
+        >
+          Maybe next time
+        </button>
+
+        <p
+          class="status-message"
+          id="declineMessage"
+          aria-live="polite"
+        ></p>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         SCREEN 3: DATE
+    ========================== -->
+    <section
+      class="screen"
+      id="dateScreen"
+    >
+      <div class="panel wide-panel">
+
+        <div class="progress">
+          <span class="active-step">1</span>
+          <span>2</span>
+          <span>3</span>
+          <span>4</span>
+        </div>
+
+        <p class="eyebrow">
+          CHAPTER 1
+        </p>
+
+        <h2>
+          Choose an Available Date
+        </h2>
+
+        <p class="subtitle">
+          Select a date that also works for Ishel.
+        </p>
+
+        <div class="calendar-note">
+
+          <span>
+            <i class="legend-dot available"></i>
+            Available
+          </span>
+
+          <span>
+            <i class="legend-dot busy"></i>
+            Busy
+          </span>
+
+        </div>
+
+        <div class="date-grid">
+
+          <button
+            class="date-card available"
+            data-date="August 7, 2026"
+            type="button"
+          >
+            <span>FRIDAY</span>
+            <strong>7</strong>
+            <small>Available</small>
+          </button>
+
+          <button
+            class="date-card available"
+            data-date="August 8, 2026"
+            type="button"
+          >
+            <span>SATURDAY</span>
+            <strong>8</strong>
+            <small>Available</small>
+          </button>
+
+          <button
+            class="date-card available"
+            data-date="August 14, 2026"
+            type="button"
+          >
+            <span>FRIDAY</span>
+            <strong>14</strong>
+            <small>Available</small>
+          </button>
+
+          <button
+            class="date-card available"
+            data-date="August 15, 2026"
+            type="button"
+          >
+            <span>SATURDAY</span>
+            <strong>15</strong>
+            <small>Available</small>
+          </button>
+
+        </div>
+
+        <label class="custom-date-label">
+          Suggest another date
+
+          <input
+            type="date"
+            id="customDateInput"
+          >
+        </label>
+
+        <p
+          class="status-message"
+          id="dateMessage"
+          aria-live="polite"
+        ></p>
+
+        <button
+          class="primary-btn"
+          id="toCinemaBtn"
+          type="button"
+          disabled
+        >
+          Continue to Cinema
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         SCREEN 4: CINEMA
+    ========================== -->
+    <section
+      class="screen"
+      id="cinemaScreen"
+    >
+      <div class="panel wide-panel">
+
+        <div class="progress">
+          <span>1</span>
+          <span class="active-step">2</span>
+          <span>3</span>
+          <span>4</span>
+        </div>
+
+        <p class="eyebrow">
+          CHAPTER 2
+        </p>
+
+        <h2>
+          Choose the Cinema
+        </h2>
+
+        <div class="cinema-grid three-options">
+
+          <button
+            class="cinema-card"
+            data-cinema="Robinsons Movie World"
+            type="button"
+          >
+            <div class="cinema-visual">
+              🎬
+            </div>
+
+            <div class="cinema-content">
+              <h3>Robinsons Movie World</h3>
+
+              <p class="price-tag">
+                Classic cinema experience
+              </p>
+
+              <p class="cinema-desc">
+                A simple and comfortable choice for enjoying
+                the movie.
+              </p>
+            </div>
+          </button>
+
+
+          <button
+            class="cinema-card"
+            data-cinema="SM Cinema - Regular"
+            type="button"
+          >
+            <div class="cinema-visual">
+              🍿
+            </div>
+
+            <div class="cinema-content">
+              <h3>SM Cinema</h3>
+
+              <p class="price-tag">
+                Regular Cinema
+              </p>
+
+              <p class="cinema-desc">
+                A standard cinema experience with convenient
+                access to food and shops.
+              </p>
+            </div>
+          </button>
+
+
+          <button
+            class="cinema-card premium-card"
+            data-cinema="SM Cinema - Director's Club"
+            type="button"
+          >
+            <div class="cinema-visual">
+              ⭐
+            </div>
+
+            <div class="cinema-content">
+              <h3>SM Cinema</h3>
+
+              <p class="price-tag">
+                Director's Club
+              </p>
+
+              <p class="cinema-desc">
+                Recliner seats and a more premium experience
+                for a fancy movie day.
+              </p>
+
+              <span class="premium-badge">
+                Luxury Mode
+              </span>
+            </div>
+          </button>
+
+        </div>
+
+        <p
+          class="status-message"
+          id="cinemaMessage"
+          aria-live="polite"
+        ></p>
+
+        <button
+          class="primary-btn"
+          id="toDetailsBtn"
+          type="button"
+          disabled
+        >
+          Continue to Mission Details
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         SCREEN 5: DETAILS
+    ========================== -->
+    <section
+      class="screen"
+      id="detailsScreen"
+    >
+      <div class="panel wide-panel">
+
+        <div class="progress">
+          <span>1</span>
+          <span>2</span>
+          <span class="active-step">3</span>
+          <span>4</span>
+        </div>
+
+        <p class="eyebrow">
+          CHAPTER 3
+        </p>
+
+        <h2>
+          Prepare the Mission
+        </h2>
+
+        <div class="form-grid">
+
+          <label>
+            Agent Name
+
+            <input
+              type="text"
+              id="nameInput"
+              placeholder="Enter your name"
+              maxlength="30"
+            >
+          </label>
+
+
+          <label>
+            Preferred Time
+
+            <select id="timeSelect">
+              <option value="">Select time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+              <option>Night</option>
+            </select>
+          </label>
+
+
+          <label>
+            Transportation
+
+            <select id="transportSelect">
+              <option value="">
+                Select transportation
+              </option>
+
+              <option>Commute</option>
+              <option>Car</option>
+              <option>Wala, mag-walk na lang</option>
+            </select>
+          </label>
+
+
+          <label>
+            Seat Preference
+
+            <select id="seatSelect">
+              <option value="">
+                Select seat area
+              </option>
+
+              <option>Front</option>
+              <option>Middle</option>
+              <option>Back</option>
+              <option>No preference</option>
+            </select>
+          </label>
+
+        </div>
+
+
+        <fieldset>
+          <legend>Snack Budget</legend>
+
+          <div class="budget-row">
+
+            <input
+              type="range"
+              id="budgetRange"
+              min="150"
+              max="500"
+              step="10"
+              value="250"
+            >
+
+            <strong id="budgetValue">
+              ₱250
+            </strong>
+
+          </div>
+        </fieldset>
+
+
+        <fieldset>
+          <legend>Mission Snacks</legend>
+
+          <div class="snack-grid">
+
+            <label class="snack-option">
+              <input
+                type="checkbox"
+                value="Popcorn"
+                class="snack-checkbox"
+              >
+              🍿 Popcorn
+            </label>
+
+            <label class="snack-option">
+              <input
+                type="checkbox"
+                value="Nachos"
+                class="snack-checkbox"
+              >
+              🧀 Nachos
+            </label>
+
+            <label class="snack-option">
+              <input
+                type="checkbox"
+                value="Fries"
+                class="snack-checkbox"
+              >
+              🍟 Fries
+            </label>
+
+            <label class="snack-option">
+              <input
+                type="checkbox"
+                value="Coke"
+                class="snack-checkbox"
+              >
+              🥤 Coke
+            </label>
+
+            <label class="snack-option">
+              <input
+                type="checkbox"
+                value="Milk Tea"
+                class="snack-checkbox"
+              >
+              🧋 Milk Tea
+            </label>
+
+            <label class="snack-option">
+              <input
+                type="checkbox"
+                value="Ice Cream"
+                class="snack-checkbox"
+              >
+              🍦 Ice Cream
+            </label>
+
+          </div>
+        </fieldset>
+
+
+        <label class="message-label">
+          Message to Ishel
+
+          <textarea
+            id="messageInput"
+            rows="3"
+            placeholder="Example: Can't wait! I'll buy popcorn."
+          ></textarea>
+        </label>
+
+
+        <div class="pact-list">
+
+          <label class="pact-option">
+            <input
+              type="checkbox"
+              id="selfiePact"
+            >
+            We must take at least one selfie.
+          </label>
+
+          <label class="pact-option">
+            <input
+              type="checkbox"
+              id="popcornPact"
+            >
+            I will not finish the popcorn before the trailers end.
+          </label>
+
+        </div>
+
+
+        <fieldset>
+          <legend>Movie Rules</legend>
+
+          <div class="rules-grid">
+
+            <label class="pact-option">
+              <input
+                type="checkbox"
+                class="rule-checkbox"
+                value="No spoilers"
+              >
+              No spoilers
+            </label>
+
+            <label class="pact-option">
+              <input
+                type="checkbox"
+                class="rule-checkbox"
+                value="No sleeping"
+              >
+              No sleeping
+            </label>
+
+            <label class="pact-option">
+              <input
+                type="checkbox"
+                class="rule-checkbox"
+                value="No scrolling Facebook"
+              >
+              No scrolling Facebook
+            </label>
+
+            <label class="pact-option">
+              <input
+                type="checkbox"
+                class="rule-checkbox"
+                value="No cancelling last minute"
+              >
+              No cancelling last minute
+            </label>
+
+          </div>
+        </fieldset>
+
+
+        <div class="quiz-box">
+
+          <strong>
+            Favorite Spider-Hero?
+          </strong>
+
+          <div class="quiz-options">
+
+            <button
+              class="quiz-option"
+              data-hero="Tobey"
+              type="button"
+            >
+              Tobey
+            </button>
+
+            <button
+              class="quiz-option"
+              data-hero="Andrew"
+              type="button"
+            >
+              Andrew
+            </button>
+
+            <button
+              class="quiz-option"
+              data-hero="Tom"
+              type="button"
+            >
+              Tom
+            </button>
+
+            <button
+              class="quiz-option"
+              data-hero="Miles"
+              type="button"
+            >
+              Miles
+            </button>
+
+          </div>
+        </div>
+
+
+        <div class="meter-panel">
+
+          <div>
+            <span>Mission Progress</span>
+
+            <div class="meter-track">
+              <div
+                class="meter-fill"
+                id="progressFill"
+              ></div>
+            </div>
+
+            <strong id="progressText">
+              40%
+            </strong>
+          </div>
+
+
+          <div>
+            <span>Movie Compatibility</span>
+
+            <div class="meter-track">
+              <div
+                class="meter-fill"
+                id="compatibilityFill"
+              ></div>
+            </div>
+
+            <strong id="compatibilityText">
+              68%
+            </strong>
+          </div>
+
+
+          <div>
+            <span>Spider Sense</span>
+
+            <div class="meter-track">
+              <div
+                class="meter-fill"
+                id="spiderFill"
+              ></div>
+            </div>
+
+            <strong id="spiderText">
+              55%
+            </strong>
+          </div>
+
+        </div>
+
+
+        <p
+          class="status-message"
+          id="detailsMessage"
+          aria-live="polite"
+        ></p>
+
+        <button
+          class="primary-btn"
+          id="generateTicketBtn"
+          type="button"
+        >
+          Generate Mission Ticket
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         SCREEN 6: TICKET
+    ========================== -->
+    <section
+      class="screen"
+      id="ticketScreen"
+    >
+      <div class="panel wide-panel">
+
+        <div class="progress">
+          <span>1</span>
+          <span>2</span>
+          <span>3</span>
+          <span class="active-step">4</span>
+        </div>
+
+        <p class="eyebrow">
+          MISSION CONFIRMED
+        </p>
+
+        <h2>
+          Welcome to the Spider Society
+        </h2>
+
+
+        <div class="achievement-grid">
+
+          <div
+            class="achievement-card"
+            id="achievementAccept"
+          >
+            <div class="achievement-icon">
+              🕷️
+            </div>
+
+            <strong>
+              Mission Accepted
+            </strong>
+          </div>
+
+
+          <div
+            class="achievement-card"
+            id="achievementSnack"
+          >
+            <div class="achievement-icon">
+              🍿
+            </div>
+
+            <strong>
+              Snack Master
+            </strong>
+          </div>
+
+
+          <div
+            class="achievement-card"
+            id="achievementSelfie"
+          >
+            <div class="achievement-icon">
+              📸
+            </div>
+
+            <strong>
+              Selfie Pact
+            </strong>
+          </div>
+
+        </div>
+
+
+        <div
+          class="countdown"
+          id="countdown"
+        >
+
+          <div class="stat-card">
+            <span>DAYS</span>
+            <strong id="daysValue">--</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>HOURS</span>
+            <strong id="hoursValue">--</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>MINUTES</span>
+            <strong id="minutesValue">--</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>SECONDS</span>
+            <strong id="secondsValue">--</strong>
+          </div>
+
+        </div>
+
+
+        <div class="ticket-wrap">
+
+          <div class="ticket">
+
+            <div class="ticket-top">
+              <span>
+                SPIDER MISSION TICKET
+              </span>
+
+              <strong>
+                CONFIRMED
+              </strong>
+            </div>
+
+
+            <div class="ticket-body">
+
+              <div>
+                <small>AGENT</small>
+                <p id="ticketName">—</p>
+              </div>
+
+              <div>
+                <small>DATE</small>
+                <p id="ticketDate">—</p>
+              </div>
+
+              <div>
+                <small>CINEMA</small>
+                <p id="ticketCinema">—</p>
+              </div>
+
+              <div>
+                <small>TIME</small>
+                <p id="ticketTime">—</p>
+              </div>
+
+              <div>
+                <small>TRANSPORT</small>
+                <p id="ticketTransport">—</p>
+              </div>
+
+              <div>
+                <small>SEAT</small>
+                <p id="ticketSeat">—</p>
+              </div>
+
+              <div>
+                <small>SNACK BUDGET</small>
+                <p id="ticketBudget">—</p>
+              </div>
+
+              <div>
+                <small>SNACKS</small>
+                <p id="ticketSnacks">—</p>
+              </div>
+
+              <div>
+                <small>FAVORITE HERO</small>
+                <p id="ticketHero">—</p>
+              </div>
+
+              <div>
+                <small>PARTNER</small>
+                <p>Ishel</p>
+              </div>
+
+              <div>
+                <small>STATUS</small>
+
+                <p style="color: var(--green);">
+                  READY
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="ticket-bottom">
+
+              <div class="barcode">
+                |||| ||| |||||| || ||||| ||| ||||
+              </div>
+
+              <div
+                class="fake-qr"
+                id="fakeQr"
+                aria-label="Decorative QR-style code"
+              ></div>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <p
+          class="final-message"
+          id="ticketMessage"
+        ></p>
+
+
+        <div class="ticket-actions">
+
+          <button
+            class="primary-btn"
+            id="shareBtn"
+            type="button"
+          >
+            Share Mission Report
+          </button>
+
+          <button
+            class="secondary-btn"
+            id="copySummaryBtn"
+            type="button"
+          >
+            Copy Report
+          </button>
+
+          <button
+            class="ghost-btn"
+            id="restartBtn"
+            type="button"
+          >
+            Restart
+          </button>
+
+        </div>
+
+
+        <p
+          class="status-message"
+          id="copyMessage"
+          aria-live="polite"
+        ></p>
+
+
+        <div class="final-transmission">
+
+          <p class="eyebrow">
+            FINAL TRANSMISSION
+          </p>
+
+          <p>
+            Thank you for accepting this mission.
+            <br>
+
+            Now all that is left is to make memories.
+            <br>
+
+            See you soon. ❤️
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         DECLINED SCREEN
+    ========================== -->
+    <section
+      class="screen"
+      id="declinedScreen"
+    >
+      <div class="panel">
+
+        <div class="logo-orb">
+          🕸️
+        </div>
+
+        <h2>
+          Mission Declined
+        </h2>
+
+        <p class="subtitle">
+          No pressure. The portal will remain open
+          for another adventure.
+        </p>
+
+        <button
+          class="primary-btn"
+          id="returnBtn"
+          type="button"
+        >
+          Return to Mission
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       ACHIEVEMENT TOAST
+  ========================== -->
+  <div
+    class="achievement-toast"
+    id="achievementToast"
+  >
+    <strong id="toastTitle">
+      Achievement Unlocked
+    </strong>
+
+    <div id="toastText">
+      Spider Sense Activated
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
